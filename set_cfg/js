@@ -1,0 +1,39 @@
+function cfg = set_cfg_VoxelwiseIqrDynamicRangeAnalysis(projectFolder, roiCfg)
+%SET_CFG_VOXELWISEIQRDYNAMICRANGEANALYSIS
+% Config for the voxelwise IQR dynamic range analysis.
+
+cfg = struct();
+
+cfg.outputRoot = fullfile(roiCfg.caseRoot, 'voxelwise_iqr_dynamic_range');
+
+% Atlas directory with maxlabel.nii and maxlabel_count.nii
+cfg.atlasDir = fullfile(projectFolder, 'data', 'derivatives', ...
+    'voxelwise_mni_correlations_masks', 'group_atlas');
+
+% Root folder containing per-subject MNI maps (one subfolder per subject)
+cfg.mniMapRoot = fullfile(projectFolder, 'data', 'derivatives', ...
+    'voxelwise_mni_correlations', 'normalized_mni');
+
+% Prefix for subject folders (e.g. 'sub-')
+cfg.subjectPrefix = 'sub-';
+
+% Per-metric file suffix relative to each subject folder.
+% File pattern: <mniMapRoot>/<subjectPrefix><ID>/<subjectPrefix><ID><suffix>
+cfg.metricNames        = {'R1',       'Ratio',       'ICVF'};
+cfg.metricFileSuffixes = {'_R1_mni.nii', '_Ratio_mni.nii', '_ICVF_mni.nii'};
+
+% Same-ROI comparison table (has all correlation columns including delta)
+cfg.sameRoiComparisonCsv = fullfile(roiCfg.caseRoot, ...
+    'same_roi_voxelwise_volume_analysis', 'all_regions', ...
+    'same_roi_volume_vs_voxelwise_comparison.csv');
+
+% ROI extraction table (has per-subject r1, ratio, icvf mean values)
+cfg.roiTableCsv = roiCfg.roiTablepath;
+
+% ROI name -> segid mapping
+cfg.roiMapFile = fullfile(projectFolder, 'Code', 'src', 'roi_map.txt');
+
+% Minimum number of subjects that must have contributed to a voxel
+cfg.minVoxelContributorCount = 30;
+
+end
